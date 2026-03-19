@@ -1,0 +1,393 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Dark romantic theme — deep purple-black */
+    --background: 10 0.04 310;
+    --foreground: 97 0.01 80;
+
+    --card: 12 0.05 310;
+    --card-foreground: 97 0.01 80;
+
+    --popover: 12 0.05 310;
+    --popover-foreground: 97 0.01 80;
+
+    /* Accent: soft pink-red #ff4d6d → oklch(~0.63 0.22 10) */
+    --primary: 0.63 0.22 10;
+    --primary-foreground: 97 0.01 80;
+
+    --secondary: 20 0.06 310;
+    --secondary-foreground: 97 0.01 80;
+
+    --muted: 18 0.04 310;
+    --muted-foreground: 70 0.04 310;
+
+    --accent: 0.63 0.22 10;
+    --accent-foreground: 97 0.01 80;
+
+    --destructive: 0.63 0.22 10;
+    --destructive-foreground: 97 0.01 80;
+
+    --border: 22 0.05 310;
+    --input: 22 0.05 310;
+    --ring: 0.63 0.22 10;
+
+    --radius: 0.5rem;
+
+    --chart-1: 0.63 0.22 10;
+    --chart-2: 70 0.12 340;
+    --chart-3: 50 0.08 310;
+    --chart-4: 80 0.05 80;
+    --chart-5: 40 0.1 20;
+
+    --sidebar: 12 0.05 310;
+    --sidebar-foreground: 97 0.01 80;
+    --sidebar-primary: 0.63 0.22 10;
+    --sidebar-primary-foreground: 97 0.01 80;
+    --sidebar-accent: 20 0.06 310;
+    --sidebar-accent-foreground: 97 0.01 80;
+    --sidebar-border: 22 0.05 310;
+    --sidebar-ring: 0.63 0.22 10;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Poppins", sans-serif;
+    background-color: #0a0008;
+    color: #f5f5f5;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatHeart {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-120vh) scale(0.6);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    text-shadow: 0 0 8px rgba(255, 77, 109, 0.3);
+  }
+  50% {
+    text-shadow: 0 0 22px rgba(255, 77, 109, 0.7);
+  }
+}
+
+@keyframes pulse-glow-anim {
+  0%,
+  100% {
+    text-shadow: 0 0 40px rgba(255, 77, 109, 0.5), 0 0 80px
+      rgba(255, 77, 109, 0.25);
+  }
+  50% {
+    text-shadow: 0 0 60px rgba(255, 77, 109, 0.9), 0 0 120px
+      rgba(255, 77, 109, 0.5);
+  }
+}
+
+@keyframes countdownPulse {
+  0%,
+  100% {
+    text-shadow: 0 0 12px rgba(255, 77, 109, 0.5), 0 0 30px
+      rgba(255, 77, 109, 0.3);
+    transform: scale(1);
+  }
+  50% {
+    text-shadow: 0 0 24px rgba(255, 77, 109, 0.9), 0 0 60px
+      rgba(255, 77, 109, 0.5);
+    transform: scale(1.04);
+  }
+}
+
+@keyframes cursorBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes cursorFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 1.2s ease forwards;
+}
+
+.fade-in-slow {
+  animation: fadeIn 1.8s ease forwards;
+}
+
+.fade-in-delay {
+  animation: fadeIn 1.2s ease 0.4s both;
+}
+
+.fade-in-delay-2 {
+  animation: fadeIn 1.2s ease 0.8s both;
+}
+
+.fade-in-delay-3 {
+  animation: fadeIn 1.2s ease 1.2s both;
+}
+
+.pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* ===== PAGE LAYOUT ===== */
+.page-container {
+  position: relative;
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.bg-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  filter: blur(3px);
+  transform: scale(1.05);
+  z-index: 0;
+}
+
+.bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 1;
+}
+
+.page-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  max-width: 660px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+/* ===== TYPOGRAPHY ===== */
+.font-playfair {
+  font-family: "Playfair Display", serif;
+}
+
+.font-poppins {
+  font-family: "Poppins", sans-serif;
+}
+
+.day-label {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #ff4d6d;
+  margin-bottom: 0.5rem;
+}
+
+.message-text {
+  font-family: "Poppins", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 300;
+  line-height: 1.9;
+  color: #f5f5f5;
+  white-space: pre-line;
+  text-align: center;
+}
+
+.hero-title {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-style: italic;
+  font-weight: 500;
+  color: #f5f5f5;
+  line-height: 1.5;
+  white-space: pre-line;
+  text-align: center;
+}
+
+/* ===== COUNTDOWN HERO (Countdown Slide) ===== */
+.countdown-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 1.5rem 0;
+}
+
+.countdown-big-number {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(5rem, 20vw, 9rem);
+  color: #ff4d6d;
+  line-height: 1;
+  text-shadow: 0 0 40px rgba(255, 77, 109, 0.5), 0 0 80px
+    rgba(255, 77, 109, 0.25);
+  animation: pulse-glow-anim 2.5s ease-in-out infinite;
+}
+
+.countdown-big-label {
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(1.1rem, 4vw, 1.6rem);
+  color: #f5f5f5;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+}
+
+/* ===== COUNTDOWN BANNER (legacy) ===== */
+.countdown-banner {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.25rem;
+  margin: 0.25rem 0;
+}
+
+.countdown-number {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: clamp(4rem, 12vw, 6rem);
+  font-weight: 700;
+  color: #ff4d6d;
+  line-height: 1;
+  animation: countdownPulse 2.8s ease-in-out infinite;
+  display: inline-block;
+}
+
+.countdown-label {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  font-weight: 400;
+  color: #ff4d6d;
+  opacity: 0.9;
+}
+
+/* ===== TYPING CURSOR ===== */
+.typing-cursor {
+  display: inline-block;
+  color: #ff4d6d;
+  font-weight: 300;
+  margin-left: 1px;
+  animation: cursorBlink 0.8s step-end infinite;
+}
+
+/* ===== BUTTONS ===== */
+.btn-accent {
+  background: transparent;
+  border: 1.5px solid #ff4d6d;
+  color: #ff4d6d;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  padding: 0.75rem 2.5rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-accent:hover {
+  background: #ff4d6d;
+  color: #f5f5f5;
+  box-shadow: 0 0 24px rgba(255, 77, 109, 0.4);
+}
+
+.btn-start {
+  background: #ff4d6d;
+  border: 1.5px solid #ff4d6d;
+  color: #f5f5f5;
+  font-family: "Poppins", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  padding: 0.85rem 3rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px rgba(255, 77, 109, 0.35);
+}
+
+.btn-start:hover {
+  box-shadow: 0 0 36px rgba(255, 77, 109, 0.6);
+  transform: translateY(-2px);
+}
+
+/* ===== FLOATING HEARTS ===== */
+.hearts-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+  z-index: 10;
+  overflow: hidden;
+  height: 100vh;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 1.2rem;
+  animation: floatHeart linear infinite;
+  opacity: 0.7;
+}
+
+/* ===== DIVIDER ===== */
+.romantic-divider {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #ff4d6d, transparent);
+  margin: 0.5rem auto;
+}
